@@ -230,6 +230,20 @@ All notable changes to this project are documented in this file.
   JSON corpus scoring when the module is unavailable. Closing the
   search loop: the FST binary index is now queryable client-side.
 
+## [0.7.10] - 2026-12-01
+
+### Fixed (0.7.10)
+
+- Desktop chrome layout: the body grid never reserved a top row, so
+  the sticky header auto-placed into the 250px sidebar column and was
+  squeezed to a sliver (found by the first desktop-viewport screenshot
+  of the flipped site - every earlier QA pass was on-device, where the
+  <=900px block layout masked it). `grid-template-areas` now pins
+  header / sidebar / page.
+- Narrow headers (<=480px container) wrap: the brand takes its own
+  row and search + theme toggle share the second, instead of the
+  brand's min-content width squeezing the search island to zero.
+
 ## [0.7.9] - 2026-11-21
 
 ### Fixed (0.7.9)

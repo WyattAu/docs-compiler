@@ -78,8 +78,20 @@ body {
 }
 html[data-theme="light"] #theme-toggle::after { transform: translateX(0); }
 
-/* Layout grid: sidebar | content | toc */
-body { display: grid; grid-template-columns: 250px minmax(0, 1fr); }
+/* Layout grid: header spans the top; sidebar | content | toc below.
+   Without the explicit areas the header lands in the sidebar column
+   (auto-placement) and gets squeezed to 250px on desktop. */
+body {
+  display: grid;
+  grid-template-columns: 250px minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  grid-template-areas:
+    "header header"
+    "sidebar page";
+}
+.site-header { grid-area: header; }
+.sidebar { grid-area: sidebar; }
+.page { grid-area: page; }
 .content { display: grid; grid-template-columns: minmax(0, 1fr); }
 @media (min-width: 1200px) {
   .content { grid-template-columns: minmax(0, 1fr) 220px; }
@@ -220,7 +232,24 @@ body { display: grid; grid-template-columns: 250px minmax(0, 1fr); }
 .site-header docs-island form { display: flex; gap: 0.5rem; }
 .site-header docs-island input { width: 100%; max-width: none; }
 @container (max-width: 480px) {
-  .site-header docs-island { flex: 1 1 auto; min-width: 0; }
+  /* Narrow headers wrap: the brand takes its own row, search + theme
+     toggle share the second. Without this the brand's min-content
+     width squeezes the search island to zero - the box vanishes. */
+  .site-header {
+    flex-wrap: wrap;
+    height: auto;
+    min-height: 3.25rem;
+    padding-block: 0.5rem;
+    row-gap: 0.375rem;
+  }
+  .site-header .brand {
+    flex: 1 1 100%;
+    min-width: 0;
+  }
+  .site-header docs-island {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
 }
 
 @media (max-width: 900px) {
