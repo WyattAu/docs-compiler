@@ -21,8 +21,11 @@ use crate::chrome::{self, Chrome, NavGroup};
 use crate::compress::{self};
 use crate::seo::{self, SeoPage, SiteConfig};
 use crate::{compile, BuildContext};
+// Request-path percent decoding: text-kit's strict decoder (malformed
+// escapes or non-UTF-8 output resolve to nothing).
 use std::io;
 use std::path::{Path, PathBuf};
+use text_kit::percent_decode;
 
 /// What one site compilation pass produced.
 #[derive(Debug, Default, Clone)]
@@ -580,26 +583,6 @@ pub fn resolve_route(out: &Path, url_path: &str) -> Option<PathBuf> {
     } else {
         None
     }
-}
-
-/// Minimal percent-decoding for request paths; malformed escapes
-/// (`%` not followed by two hex digits) resolve to nothing.
-#[must_use]
-fn percent_decode(path: &str) -> Option<String> {
-    let mut out = Vec::with_capacity(path.len());
-    let mut bytes = path.bytes();
-    while let Some(b) = bytes.next() {
-        let value = if b == b'%' {
-            let decode = |d: u8| (d as char).to_digit(16).map(|v| v as u8);
-            let hi = decode(bytes.next()?)?;
-            let lo = decode(bytes.next()?)?;
-            hi.checked_mul(16)?.checked_add(lo)?
-        } else {
-            b
-        };
-        out.push(value);
-    }
-    String::from_utf8(out).ok()
 }
 
 /// MIME type by extension; unknown extensions are plain text (the

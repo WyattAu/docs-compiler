@@ -258,19 +258,26 @@ fn strip_tags(html: &str) -> String {
 }
 
 fn truncate_words(text: &str, max: usize) -> String {
-    if text.len() <= max {
+    // Char-boundary-safe truncation (text-kit): the old `text[..max]`
+    // byte slice panicked on any multibyte description crossing `max`.
+    let truncated = text_kit::truncate_chars(text, max);
+    if truncated == text {
         return text.to_string();
     }
-    match text[..max].rfind(' ') {
-        Some(pos) => format!("{}...", &text[..pos]),
-        None => format!("{}...", &text[..max]),
+    match truncated.rfind(' ') {
+        // `pos` is a char boundary by construction; `get` keeps the slice
+        // total (indexing_slicing is denied in this crate).
+        Some(pos) => format!("{}...", truncated.get(..pos).unwrap_or_default()),
+        None => format!("{truncated}..."),
     }
 }
 
 /// Attribute-safe escaping: text escaping plus double quotes (SEO head
-/// values live inside `content="..."` attributes).
-fn escape_attr(text: &str) -> String {
-    html_escape(text).replace('"', "&quot;")
+/// values live inside `content="..."` attributes). text-kit's escape
+/// already emits `&quot;`, so attribute safety is the default now.
+#[must_use]
+pub fn escape_attr(text: &str) -> String {
+    html_escape(text)
 }
 
 /// The full-document wrapper: doctype, head (charset, viewport, title,

@@ -126,14 +126,11 @@ pub(crate) fn first_lines(text: &str) -> String {
     collected.join(" | ")
 }
 
-/// Minimal HTML text escaping: `&`, `<`, `>`; blank-line guard included
-/// (an empty line inside a raw-HTML block would end the block in
-/// pulldown-cmark, so interior double newlines gain a zero-width entity
-/// line).
+/// HTML text escaping via text-kit (the five entities: the minimal
+/// `&`/`<`/`>` set plus `"`/`'`, which are safe to escape in every text
+/// context); blank-line guard included (an empty line inside a raw-HTML
+/// block would end the block in pulldown-cmark, so interior double
+/// newlines gain a zero-width entity line).
 pub(crate) fn html_escape(text: &str) -> String {
-    let escaped = text
-        .replace('&', "&amp;")
-        .replace('<', "&lt;")
-        .replace('>', "&gt;");
-    escaped.replace("\n\n", "\n&#10;\n")
+    text_kit::escape_html(text).replace("\n\n", "\n&#10;\n")
 }

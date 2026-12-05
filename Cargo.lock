@@ -540,6 +540,7 @@ dependencies = [
  "notify",
  "serde_json",
  "tempfile",
+ "text-kit",
  "thiserror 2.0.21",
  "tiny_http",
  "wat",
@@ -1875,6 +1876,12 @@ checksum = "06794f8f6c5c898b3275aebefa6b8a1cb24cd2c6c79397ab15774837a0bc5755"
 dependencies = [
  "winapi-util",
 ]
+
+[[package]]
+name = "text-kit"
+version = "0.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "eb6b1c62f8d36baf039d8f31eceb4e8cd526808fee5bf47b889b246a45392ab1"
 
 [[package]]
 name = "thiserror"
