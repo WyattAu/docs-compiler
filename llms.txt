@@ -1,0 +1,14 @@
+# docs-compiler
+
+> Docs compiler composing the estate's docs crates: include-symbol, witness, lean-check, and island fences resolved to static HTML via docs-core (docs-core extension program, SPEC.md M3/M4). Part of the WyattAu estate: https://wyattsnotes.wyattau.com
+
+## Crates
+
+- [docs-compiler](https://docs.rs/docs-compiler): v0.7.10, Docs compiler composing the estate's docs crates: include-symbol, witness, lean-check, and island fences resolved to static HTML via docs-core (docs-core extension program, SPEC.md M3/M4)
+
+## Docs
+
+- [docs-compiler site](https://docs-compiler.wyattau.com/)
+- [Source](https://github.com/WyattAu/docs-compiler)
+- [Wyatt's Notes hub](https://wyattsnotes.wyattau.com/)
+- [Estate tools](https://tools.wyattau.com/)
