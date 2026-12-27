@@ -27,3 +27,16 @@ in the estate-keys skill. Dogfood before writing: `gh search code --owner WyattA
 
 - (lessons that cost real debugging time)
 <!-- end hand-authored -->
+
+## Where the truth lives
+
+| Concern | File |
+|---|---|
+| Contract, hard rules, known traps | `AGENTS.md` |
+| Compiler entry point | `src/main.rs` |
+| Directive handling | `src/directives.rs` |
+| Fence handling | `src/fences.rs` |
+| Integration acceptance tests | `tests/integration.rs` |
+| Test fixtures | `test-fixtures/` |
+| Security posture | `SECURITY.md` |
+| Release history | `CHANGELOG.md` |

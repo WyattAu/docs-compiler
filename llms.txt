@@ -1,0 +1,12 @@
+# docs-compiler
+
+> <!-- gen-agents-md v1 managed: begin (regenerate with scripts/gen-agents-md.py) --> Generated 2026-12-09 from engineering-standards/estate.yml.
+
+- [AGENTS.md](AGENTS.md)
+- [CHANGELOG.md](CHANGELOG.md)
+- [SECURITY.md](SECURITY.md)
+- [directives.rs](src/directives.rs)
+- [fences.rs](src/fences.rs)
+- [main.rs](src/main.rs)
+- [test-fixtures](test-fixtures/)
+- [integration.rs](tests/integration.rs)
